@@ -95,12 +95,61 @@ function getLearnerData(course, ag, submissions) {
   for (let i = 0; i < submissions.length; i++) {
     const currentId = submissions[i].learner_id;
     if (learnerIds.includes(currentId) === false) {
-  learnerIds.push(currentId);
-}
+      learnerIds.push(currentId);
     }
   }
 
-  console.log(learnerIds); // temporary check
+// build one result object for each learner
+for (const learnerId of learnerIds) {
+  const learnerResult = { id: learnerId };
+  let totalScore = 0;
+  let totalPossible = 0;
+
+  for (let i = 0; i < submissions.length; i++) {
+    const sub = submissions[i];
+
+    // skip submissions that belong to a different learner
+    if (sub.learner_id !== learnerId) {
+      continue;
+    }
+
+    // find the assignment that matches this submission
+    let assignment = null;
+    for (const a of ag.assignments) {
+      if (a.id === sub.assignment_id) {
+        assignment = a;
+        break;
+    }
+    }
+
+    // skip if no matching assignment or points is 0 (cant divide by 0)
+    if (assignment === null || assignment.points_possible === 0) {
+      continue;
+    }
+
+    // skip assignments that are not due yet
+    const dueDate = new Date(assignment.due_at);
+    const today = new Date();
+    if (dueDate > today) {
+      continue;
+    }
+
+    let score = sub.submission.score;
+
+    // take off 10 percent of total points if submitted late
+    const submittedDate = new Date(sub.submission.submitted_at);
+    if (submittedDate > dueDate) {
+    score = score - (assignment.points_possible * 0.1);    }
+
+    learnerResult[assignment.id] = score / assignment.points_possible;
+
+    totalScore = totalScore + score;
+    totalPossible = totalPossible + assignment.points_possible;
+  }
+
+  learnerResult.avg = totalScore / totalPossible;
+  results.push(learnerResult);
+}
 
   return results;
 }
