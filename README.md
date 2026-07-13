@@ -1,0 +1,2 @@
+SBA 308 - JavaScript Fundamentals
+This program takes course info, an assignment group, and learner submissions, and calculates each learner's weighted average and per-assignment percentage. Late submissions lose 10% of the points possible, and assignments that are not due yet are skipped.
