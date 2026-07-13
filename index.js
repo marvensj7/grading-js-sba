@@ -95,7 +95,6 @@ function getLearnerData(course, ag, submissions) {
   for (let i = 0; i < submissions.length; i++) {
     const currentId = submissions[i].learner_id;
     if (learnerIds.includes(currentId) === false) {
-    if (learnerIds.includes(currentId) === false) {
   learnerIds.push(currentId);
 }
     }
