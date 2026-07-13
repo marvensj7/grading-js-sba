@@ -129,7 +129,7 @@ for (const learnerId of learnerIds) {
 
 // skip if score is not a number
     if (typeof sub.submission.score !== "number") {
-        continue;
+    continue;
 }
     // skip assignments that are not due yet
     const dueDate = new Date(assignment.due_at);
