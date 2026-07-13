@@ -76,17 +76,32 @@ const LearnerSubmissions = [
   }
 ];
 
-function getLearnerData(course, ag, submissions) {
-  if (ag.course_id !== course.id) {
-    throw new Error("assignment group does not match course");
-  }
-
-  return [];
-}
-
 try {
   const result = getLearnerData(CourseInfo, AssignmentGroup, LearnerSubmissions);
   console.log(result);
 } catch (error) {
   console.log("Error: " + error.message);
+}
+
+function getLearnerData(course, ag, submissions) {
+  if (ag.course_id !== course.id) {
+    throw new Error("assignment group does not match course");
+  }
+
+  const results = [];
+
+  // get a list of learner ids with no repeats
+  const learnerIds = [];
+  for (let i = 0; i < submissions.length; i++) {
+    const currentId = submissions[i].learner_id;
+    if (learnerIds.includes(currentId) === false) {
+    if (learnerIds.includes(currentId) === false) {
+  learnerIds.push(currentId);
+}
+    }
+  }
+
+  console.log(learnerIds); // temporary check
+
+  return results;
 }
